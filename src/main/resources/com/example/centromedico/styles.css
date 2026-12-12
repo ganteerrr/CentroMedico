@@ -1,0 +1,46 @@
+.root {
+    -fx-font-size: 13px;
+}
+
+.contenedor {
+    -fx-background-color: #f4f5f7;
+}
+
+.dialog-pane {
+    -fx-background-color: #f4f5f7;
+}
+
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2a37;
+}
+
+.mensaje {
+    -fx-padding: 8 10 8 10;
+}
+
+.mensaje-exito {
+    -fx-background-color: #eef5ec;
+    -fx-border-color: #a9cfa1;
+    -fx-text-fill: #1e4620;
+}
+
+.mensaje-error {
+    -fx-background-color: #fbeeee;
+    -fx-border-color: #e0a3a3;
+    -fx-text-fill: #8a1f1f;
+}
+
+.texto-error {
+    -fx-text-fill: #8a1f1f;
+}
+
+.boton-principal {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
