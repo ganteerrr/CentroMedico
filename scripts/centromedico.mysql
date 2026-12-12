@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS centro_medico
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE centro_medico;
+
+CREATE TABLE IF NOT EXISTS pacientes (
+    rut VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(120) NULL,
+    telefono VARCHAR(30) NULL
+);
+
+CREATE TABLE IF NOT EXISTS atenciones_medicas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(40) NOT NULL UNIQUE,
+    rut_paciente VARCHAR(20) NOT NULL,
+    tipo_atencion VARCHAR(20) NOT NULL,
+    duracion_minutos INT NOT NULL,
+    estado VARCHAR(30) NOT NULL,
+    costo_base DOUBLE NOT NULL,
+    especialidad VARCHAR(100) NULL,
+    tipo_procedimiento VARCHAR(100) NULL,
+    CONSTRAINT fk_atencion_paciente
+        FOREIGN KEY (rut_paciente) REFERENCES pacientes(rut)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+INSERT IGNORE INTO pacientes (rut, nombre, telefono) VALUES
+    ('12345678-9', 'Paciente Prueba', '+56912345678');
+
+INSERT IGNORE INTO atenciones_medicas (
+    codigo, rut_paciente, tipo_atencion, duracion_minutos, estado,
+    costo_base, especialidad, tipo_procedimiento
+) VALUES
+    ('AT-001', '12345678-9', 'CONSULTA', 30, 'PROGRAMADA', 25000, 'Medicina General', NULL),
+    ('AT-002', '12345678-9', 'PROCEDIMIENTO', 45, 'PROGRAMADA', 40000, NULL, 'Curacion');
